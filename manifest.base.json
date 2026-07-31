@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "OpenGrocer — remplir le panier",
+  "version": "0.1.0",
+  "description": "Compose ta liste de courses, l'extension remplit le panier du drive. Libre et sans traceur.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.carrefour.fr/*",
+    "http://localhost:8765/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.carrefour.fr/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OpenGrocer",
+    "default_icon": {
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
